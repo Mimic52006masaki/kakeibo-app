@@ -48,7 +48,11 @@ class FixedCost < ApplicationRecord
     end
   end
 
+  def is_paid?
+    self.is_paid
+  end
+
   def as_json(options = {})
-    super(options.merge(methods: [:is_paid]))
+    super(options.merge(include: :bank_account))
   end
 end

@@ -1,6 +1,6 @@
 class Api::FixedCostsController < ApplicationController
   def index
-    render json: FixedCost.includes(:bank_account).as_json(include: :bank_account)
+    render json: FixedCost.includes(:bank_account)
   end
 
   def show
